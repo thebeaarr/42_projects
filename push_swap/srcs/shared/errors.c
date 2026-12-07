@@ -1,44 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate_c.c                                         :+:      :+:    :+:   */
+/*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mlakhdar <mlakhdar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/23 15:09:33 by mlakhdar          #+#    #+#             */
-/*   Updated: 2025/02/23 18:17:00 by mlakhdar         ###   ########.fr       */
+/*   Created: 2025/02/23 02:24:54 by mlakhdar          #+#    #+#             */
+/*   Updated: 2026/12/07 12:00:00 by mlakhdar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rotate(t_stack *stack)
+/*
+** Frees whatever was allocated so far (any argument may be NULL), prints
+** "Error" on stderr as the subject asks, and exits with status 1.
+*/
+void	error_exit(int *values, t_stack *a, t_stack *b)
 {
-	t_node	*first;
-
-	if (!stack || !stack->head || !stack->head->next)
-		return ;
-	first = stack->head;
-	stack->head = first->next;
-	stack->head->prev = NULL;
-	stack->tail->next = first;
-	first->prev = stack->tail;
-	first->next = NULL;
-	stack->tail = first;
+	free(values);
+	stack_free(a);
+	stack_free(b);
+	write(2, "Error\n", 6);
+	exit(1);
 }
 
-void	ra(t_stack *a)
+int	ft_strcmp(const char *s1, const char *s2)
 {
-	rotate(a);
-}
-
-void	rb(t_stack *b)
-{
-	rotate(b);
-}
-
-void	rr(t_stack *a, t_stack *b)
-{
-	rotate(a);
-	rotate(b);
+	while (*s1 && *s1 == *s2)
+	{
+		s1++;
+		s2++;
+	}
+	return ((unsigned char)*s1 - (unsigned char)*s2);
 }

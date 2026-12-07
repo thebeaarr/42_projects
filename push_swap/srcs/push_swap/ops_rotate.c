@@ -1,44 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_rotate_c.c                                 :+:      :+:    :+:   */
+/*   ops_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mlakhdar <mlakhdar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/23 15:10:17 by mlakhdar          #+#    #+#             */
-/*   Updated: 2025/02/23 18:17:11 by mlakhdar         ###   ########.fr       */
+/*   Created: 2025/02/23 02:24:54 by mlakhdar          #+#    #+#             */
+/*   Updated: 2026/12/07 12:00:00 by mlakhdar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	reverse_rotate(t_stack *stack)
+void	ra(t_stack *a)
 {
-	t_node	*last;
+	rotate(a);
+	write(1, "ra\n", 3);
+}
 
-	if (!stack || !stack->head || !stack->head->next)
-		return ;
-	last = stack->tail;
-	stack->tail = last->prev;
-	stack->tail->next = NULL;
-	last->prev = NULL;
-	last->next = stack->head;
-	stack->head->prev = last;
-	stack->head = last;
+void	rb(t_stack *b)
+{
+	rotate(b);
+	write(1, "rb\n", 3);
 }
 
 void	rra(t_stack *a)
 {
 	reverse_rotate(a);
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack *b)
 {
 	reverse_rotate(b);
-}
-
-void	rrr(t_stack *a, t_stack *b)
-{
-	reverse_rotate(a);
-	reverse_rotate(b);
+	write(1, "rrb\n", 4);
 }
